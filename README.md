@@ -9,7 +9,6 @@ Ideas and experiments for the M-VAVE FM-1 and its open-source firmwares.
 | `feature` | Something to build |
 | `research` | Something to find out |
 | `hardware` | Needs physical mods or parts |
-| `next` | Picked to work on next |
 | `parked` | Good idea, not now |
 | `h1` | Before the FM-1 arrives (no hardware) |
 | `h2` | First week with the FM-1 |

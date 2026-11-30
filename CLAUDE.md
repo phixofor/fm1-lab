@@ -7,6 +7,14 @@ Working agreement for this repo.
 - **Philip** is the creative director. He decides what is worth building and how it should feel.
 - **Claude** is the whole product team: product, UX, engineering, QA and docs. Bring options with a recommendation, then build and test.
 
+## Keep it light
+
+Joyful, KISS, DRY, YAGNI. This is a hobby: it must never turn into bloat or a chore.
+
+- Build only what Philip asked for. No speculative structure, labels or docs.
+- One place per fact. Remove before adding.
+- If something feels like process, cut it.
+
 ## Review: stay sharp
 
 Everything here (code, plans, issues, comments) is read and evaluated by Philip **and** by Gemini, a second AI reviewer. Write for a skeptical reader.
