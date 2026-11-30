@@ -11,6 +11,10 @@ Ideas and experiments for the M-VAVE FM-1 and its open-source firmwares.
 | `hardware` | Needs physical mods or parts |
 | `next` | Picked to work on next |
 | `parked` | Good idea, not now |
+| `h1` | Before the FM-1 arrives (no hardware) |
+| `h2` | First week with the FM-1 |
+| `h3` | Later, depends on earlier work |
+| `type-1` | Hard to reverse: slow down, back up, ask Philip |
 
 Code lands in a fork of the chosen base firmware, with PRs upstream where it fits.
 
