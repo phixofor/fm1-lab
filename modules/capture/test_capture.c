@@ -8,6 +8,7 @@ static int fails, checks;
 
 static int got_on, got_off, bad_order;
 static uint32_t last_t, first_on_t;
+static int last_part = -1;
 static int open_n[128];
 
 static void tally(const CapEv *e, void *ctx)
@@ -16,6 +17,7 @@ static void tally(const CapEv *e, void *ctx)
     if (e->t < last_t)
         bad_order++;
     last_t = e->t;
+    last_part = e->part;
     if (e->on) {
         if (!got_on)
             first_on_t = e->t;
@@ -78,6 +80,7 @@ int main(void)
     notes = cap_take(&c, 20, 500, 7, 0, tally, 0);
     CHECK(notes == 1 && got_on == 1 && got_off == 1 && balanced(), "a note cut by 'from' is left out, a held one ends");
     CHECK(last_t == 500, "the held note ends at now");
+    CHECK(last_part == 1, "its note-off carries the note's part");
 
     /* a note-on twice without an off between: the first ends where the second starts */
     cap_clear(&c);

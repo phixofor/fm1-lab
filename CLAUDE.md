@@ -28,7 +28,7 @@ Everything here (code, plans, issues, comments) is read and evaluated by Philip 
 ## Project
 
 - `fm1-lab` is the idea box for custom firmware on the M-VAVE FM-1. One idea per issue, sorted by label (see README).
-- No single base firmware (#6). Ideas are built as standalone C modules in `modules/`, MIT-licensed, with host tests, so they fit any FM-1 firmware. A module's README says exactly how to use it; firmware forks carry copies (change the module here first). First target: [h1](https://github.com/jakehandy/h1). [Optimist](https://github.com/w0ts/optimist) is a reference.
+- No single base firmware (#6). Ideas are built as standalone C modules in `modules/`, MIT-licensed, with host tests, so they fit any FM-1 firmware. A module's README says exactly how to use it; firmware forks carry copies (change the module here first). First target: [JIANT](https://github.com/juanjiant-bit/JIANT) (fork: phixofor/jiant); h1 was the first try (phixofor/h1). [Optimist](https://github.com/w0ts/optimist) is a reference.
 - Test benches: host tests first; then [fm1-emu](https://github.com/joakimeriksson/fm1-emu) or h1's [browser simulator](https://github.com/jakehandy/fm1-browser-simulator). Browsers cannot test USB, WiFi or real-time load. Native `fm1-live` documents USB and a strict timing mode (not yet tried by us).
 - The hardware has not arrived yet (expected 8–11 Dec 2026). Anything that needs it stays unverified until then.
 

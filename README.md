@@ -15,7 +15,7 @@ Ideas and experiments for the M-VAVE FM-1 and its open-source firmwares.
 | `h3` | Later, depends on earlier work |
 | `type-1` | Hard to reverse: slow down, back up, ask Philip |
 
-Code is built as standalone modules that fit any FM-1 firmware, offered upstream where it fits (#6). Work in progress: [phixofor/h1](https://github.com/phixofor/h1) (fork of h1).
+Code is built as standalone modules that fit any FM-1 firmware, offered upstream where it fits (#6). Work in progress: [phixofor/jiant](https://github.com/phixofor/jiant) (fork of JIANT, branch `capture`); earlier try: [phixofor/h1](https://github.com/phixofor/h1).
 
 ## Modules
 
