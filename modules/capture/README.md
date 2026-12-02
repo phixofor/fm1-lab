@@ -11,7 +11,6 @@ no libc, no malloc, no firmware of its own. MIT ([LICENSE](../../LICENSE)). Idea
 **Used in:**
 - [phixofor/jiant](https://github.com/phixofor/jiant), branch `capture`: `firmware/src/seq_capture.c` (a step sequencer: notes go
   into steps, held ones as TIEs).
-- [phixofor/h1](https://github.com/phixofor/h1), branch `capture`: the "Capture" section of `core/synth.c` (a free-time looper).
 Copy the two files into your firmware. Change them here first, then copy again.
 
 ## What it does, and what you do
