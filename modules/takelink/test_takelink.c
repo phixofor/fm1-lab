@@ -27,7 +27,7 @@ int main(void)
         {96,  64, 1,  90, 1},
         {144, 64, 0,   0, 1},
         {400, 67, 1, 110, 2},
-        {700, 67, 0,   0, 2},
+        {700, 67, 0,  42, 2},                    /* non-zero release velocity preserved */
     };
     char url[256];
     size_t len;
@@ -64,6 +64,17 @@ int main(void)
     CHECK(tlink_decode("!!!", 3, 0, 0, 0, 0) == -1, "invalid base64url chars rejected");
     len = tlink_encode(120, 96, src, 6, url, sizeof url);
     CHECK(tlink_decode(url, len - 2, 0, 0, 0, 0) == -1, "truncated payload rejected");
+
+    /* 5th-byte varint overflow in header (0x01, 0x80, 0x80, 0x80, 0x80, 0x10) rejected */
+    CHECK(tlink_decode("AYCAgIAQ", 8, 0, 0, 0, 0) == -1, "5th-byte varint overflow rejected");
+
+    /* Timestamp accumulation overflow (cur_t = 0xFFFFFFFF then dt = 1) rejected */
+    {
+        /* ver=1, bpm=120(0x78), tpqn=96(0x60), ev1: dt=0xFFFFFFFF(ff ff ff ff 0f) b1=0xBC b2=0x64,
+         * ev2: dt=1(0x01) b1=0x3C b2=0x00 */
+        static const char ovf[] = "AXhg_____w-8ZAE8AA";
+        CHECK(tlink_decode(ovf, sizeof(ovf) - 1, 0, 0, 0, 0) == -1, "timestamp accumulation overflow rejected");
+    }
 
     printf("takelink module: %d checks, %d failed (6-event token=%u chars)\n",
            checks, fails, (unsigned)len);

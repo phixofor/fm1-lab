@@ -66,14 +66,10 @@ static int sample_row(const uint8_t *row, int n, uint32_t *rng)
 
 static uint8_t nearest_octave(int cur_note, int target_pc, uint8_t lo, uint8_t hi)
 {
-    int base = (cur_note / 12) * 12 + target_pc;
-    int best = base, best_d = 128, k;
-    for (k = -1; k <= 1; k++) {
-        int cand = base + k * 12;
-        int d;
-        if (cand < (int)lo || cand > (int)hi)
-            continue;
-        d = cand - cur_note;
+    int first = (int)lo + ((target_pc - ((int)lo % 12) + 12) % 12);
+    int best = -1, best_d = 128, cand;
+    for (cand = first; cand <= (int)hi; cand += 12) {
+        int d = cand - cur_note;
         if (d < 0)
             d = -d;
         if (d < best_d) {
@@ -81,10 +77,12 @@ static uint8_t nearest_octave(int cur_note, int target_pc, uint8_t lo, uint8_t h
             best = cand;
         }
     }
-    if (best < (int)lo)
-        best = lo;
-    if (best > (int)hi)
-        best = hi;
+    if (best < 0) {                              /* lo..hi narrower than an octave without target_pc */
+        int base = ((int)lo / 12) * 12 + target_pc;
+        best = base < (int)lo ? base + 12 : base;
+        if (best > 127)
+            best = target_pc;
+    }
     return (uint8_t)(best & 127);
 }
 

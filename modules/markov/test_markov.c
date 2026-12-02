@@ -53,6 +53,11 @@ int main(void)
     }
     CHECK(ok, "follows deterministic learned pitch-class and rhythm transitions");
 
+    /* Out-of-range seed still picks matching pitch class inside lo..hi */
+    r.n = 0;
+    CHECK(markov_reply(&m, 12, 96, 1, record, &r) == 1 && r.notes[0] == 64,
+          "out-of-range seed resolves to matching pitch class in lo..hi");
+
     /* NULL emit still counts */
     CHECK(markov_reply(&m, 60, 96, 5, 0, 0) == 5, "NULL emit counts generated notes");
 

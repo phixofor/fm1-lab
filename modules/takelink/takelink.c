@@ -90,7 +90,7 @@ size_t tlink_encode(uint16_t bpm, uint16_t tpqn, const TLinkEv *ev, size_t n,
         uint32_t dt = ev[i].t >= prev_t ? ev[i].t - prev_t : 0u;
         uint8_t on = ev[i].on ? 1u : 0u;
         uint8_t note = (uint8_t)(ev[i].note & 127u);
-        uint8_t vel = on ? (uint8_t)(ev[i].vel & 127u) : 0u;
+        uint8_t vel = (uint8_t)(ev[i].vel & 127u);
         uint8_t has_part = (ev[i].part != cur_part) ? 1u : 0u;
         enc_varint(&e, dt);
         enc_byte(&e, (uint8_t)((on << 7) | note));
@@ -139,7 +139,7 @@ static int dec_varint(Dec *d, uint32_t *out)
         uint8_t b;
         if (!dec_byte(d, &b))
             return 0;
-        if (shift > 28) {
+        if (shift > 28 || (shift == 28 && (b & 0xF0u))) {
             d->err = 1;
             return 0;
         }
@@ -196,6 +196,8 @@ int tlink_decode(const char *in, size_t in_len, uint16_t *bpm, uint16_t *tpqn,
             if (!dec_byte(&d, &cur_part))
                 return -1;
         }
+        if (dt > UINT32_MAX - cur_t)
+            return -1;
         cur_t += dt;
         ev.t = cur_t;
         ev.on = (uint8_t)(b1 >> 7);
