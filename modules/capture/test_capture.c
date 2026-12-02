@@ -148,6 +148,7 @@ int main(void)
     CHECK(cap_loop_len(100, 384, 0) == 0, "zero max_bars: zero");
     CHECK(cap_loop_len(0xFFFFFFFFu, 1, 0xFFFFFFFFu) == 0xFFFFFFFFu, "large max_bars: no overflow or loop");
 
+    CHECK(sizeof(Cap) <= CAP_N * 9u + 16u, "compact SoA ring footprint");
     printf("capture module: %d checks, %d failed\n", checks, fails);
     return fails ? 1 : 0;
 }

@@ -24,7 +24,7 @@ write:** a new loop, a layer, a pattern, a MIDI file. That code is your firmware
 
 ```c
 #include "capture.h"
-static Cap cap;                      /* CAP_N events: 256 by default, 12 bytes each (3 KB) */
+static Cap cap;                      /* CAP_N events: 256 by default, 9 bytes each (2.25 KB) */
 ```
 
 Change `CAP_N` in `capture.h` to trade RAM for memory: 256 events are 128 notes.
