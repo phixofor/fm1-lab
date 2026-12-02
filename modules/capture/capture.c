@@ -5,11 +5,16 @@
 void cap_clear(Cap *c) { c->n = c->taken = 0; }
 void cap_consume(Cap *c) { c->taken = c->n; }
 
+static uint16_t clamp_pos(int pos)
+{
+    return (uint16_t)(pos >= 0 && pos < (int)CAP_NOPOS ? pos : (int)CAP_NOPOS);
+}
+
 void cap_put(Cap *c, uint32_t t, int note, int on, int vel, int part, int pos)
 {
     CapEv *e = &c->ev[c->n % CAP_N];
     e->t = t;
-    e->pos = (uint16_t)(pos >= 0 && pos < (int)CAP_NOPOS ? pos : (int)CAP_NOPOS);
+    e->pos = clamp_pos(pos);
     e->note = (uint8_t)(note & 127);
     e->on = (uint8_t)(on ? 1 : 0);
     e->vel = (uint8_t)(on ? (vel < 1 ? 1 : vel > 127 ? 127 : vel) : 0);
@@ -36,7 +41,8 @@ int cap_phrase(const Cap *c, uint32_t gap, uint32_t *from)
         const CapEv *e = &c->ev[i % CAP_N];
         if (e->on) {
             if (!nheld && (!ever || e->t - quiet >= gap)) {
-                *from = e->t;
+                if (from)
+                    *from = e->t;
                 found = 1;
             }
             ever = 1;
@@ -68,26 +74,31 @@ int cap_take(const Cap *c, uint32_t from, uint32_t now, int pos_now, int need_po
             if (HELD(open, e->note)) {           /* (on again without an off between: the first ends here) */
                 off = *e;
                 off.on = off.vel = 0;
-                emit(&off, ctx);
+                off.part = part[e->note];
+                if (emit)
+                    emit(&off, ctx);
             }
             notes++;
             SET(open, e->note);
             part[e->note] = e->part;
-            emit(e, ctx);
+            if (emit)
+                emit(e, ctx);
         } else if (HELD(open, e->note)) {
             UNSET(open, e->note);
-            emit(e, ctx);
+            if (emit)
+                emit(e, ctx);
         }
     }
     for (n = 0; n < 128; n++)                    /* still held: the note ends now */
         if (HELD(open, n)) {
             off.t = now;
-            off.pos = (uint16_t)(pos_now >= 0 && pos_now < (int)CAP_NOPOS ? pos_now : (int)CAP_NOPOS);
+            off.pos = clamp_pos(pos_now);
             off.note = (uint8_t)n;
             off.on = off.vel = 0;
             off.part = part[n];
             off.rsv[0] = off.rsv[1] = 0;
-            emit(&off, ctx);
+            if (emit)
+                emit(&off, ctx);
         }
     return notes;
 }
@@ -95,7 +106,14 @@ int cap_take(const Cap *c, uint32_t from, uint32_t now, int pos_now, int need_po
 uint32_t cap_loop_len(uint32_t span, uint32_t bar, uint32_t max_bars)
 {
     uint32_t bars = 1;
-    while (bars < max_bars && bars * bar < span)
+    if (!bar || !max_bars)
+        return 0;
+    while (bars < max_bars && span > 0 && bars <= (span - 1u) / bar) {
+        if (bars > max_bars / 2u) {
+            bars = max_bars;
+            break;
+        }
         bars <<= 1;
-    return (bars < max_bars ? bars : max_bars) * bar;
+    }
+    return bars * bar;
 }
