@@ -28,13 +28,14 @@ Everything here (code, plans, issues, comments) is read and evaluated by Philip 
 ## Project
 
 - `fm1-lab` is the idea box for custom firmware on the M-VAVE FM-1. One idea per issue, sorted by label (see README).
-- Base firmware: [Optimist](https://github.com/w0ts/optimist) (GPL-3.0). Features are built as Optimist modules in a fork, with PRs upstream.
-- Test bench: [fm1-emu](https://github.com/joakimeriksson/fm1-emu). The browser version cannot test USB, WiFi or real-time load. Native `fm1-live` documents USB and a strict timing mode (not yet tried by us).
+- No single base firmware (#6). Ideas are built as standalone C modules, MIT-licensed, with host tests, so they fit any FM-1 firmware. First target: [h1](https://github.com/jakehandy/h1). [Optimist](https://github.com/w0ts/optimist) is a reference.
+- Test benches: host tests first; then [fm1-emu](https://github.com/joakimeriksson/fm1-emu) or h1's [browser simulator](https://github.com/jakehandy/fm1-browser-simulator). Browsers cannot test USB, WiFi or real-time load. Native `fm1-live` documents USB and a strict timing mode (not yet tried by us).
 - The hardware has not arrived yet (expected 8–11 Dec 2026). Anything that needs it stays unverified until then.
 
 ## Rules
 
 - Never flash a device without a backup. Check the flash chip first (#12).
-- No binaries in git. Releases go on the fork, with the source next to them (GPL).
+- No binaries in git. Builds go on GitHub Releases with their source.
+- Never copy GPL code (Optimist, Melodee, Tessera, …) into our MIT modules. Read it for ideas, write our own.
 - Open no PR upstream without Philip's go-ahead.
 - Issues and code in English. Replies to Philip in Swedish when he writes Swedish: short, action first.
