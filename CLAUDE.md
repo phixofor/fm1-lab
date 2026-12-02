@@ -29,7 +29,7 @@ Everything here (code, plans, issues, comments) is read and evaluated by Philip 
 
 - `fm1-lab` is the idea box for custom firmware on the M-VAVE FM-1. One idea per issue, sorted by label (see README).
 - Base firmware: [Optimist](https://github.com/w0ts/optimist) (GPL-3.0). Features are built as Optimist modules in a fork, with PRs upstream.
-- Test bench: [fm1-emu](https://github.com/joakimeriksson/fm1-emu). It cannot test USB, WiFi or real-time load.
+- Test bench: [fm1-emu](https://github.com/joakimeriksson/fm1-emu). The browser version cannot test USB, WiFi or real-time load. Native `fm1-live` documents USB and a strict timing mode (not yet tried by us).
 - The hardware has not arrived yet (expected 8–11 Dec 2026). Anything that needs it stays unverified until then.
 
 ## Rules
