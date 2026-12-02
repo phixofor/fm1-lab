@@ -16,7 +16,7 @@ Copy the two files into your firmware. Change them here first, then copy again.
 ## What it does, and what you do
 
 The module only remembers notes and hands them back, whole and in order. **What a take becomes is yours to
-write:** a new loop, a layer, a pattern, a MIDI file. That code is your firmware's own (in h1, about 150 lines).
+write:** a new loop, a layer, a pattern, a MIDI file. That code is your firmware's own (in JIANT, `seq_capture.c`: about 250 lines).
 
 ## Use it in five steps
 
@@ -32,7 +32,7 @@ Change `CAP_N` in `capture.h` to trade RAM for memory: 256 events are 128 notes.
 ### 2. Keep a clock
 
 Ticks that rise with the tempo and never stop, also when nothing plays. Musical ticks (not samples), so a phrase
-keeps its bars when the tempo changes. h1 counts 96 to a quarter note:
+keeps its bars when the tempo changes (JIANT counts samples and turns them into steps at the take):
 
 ```c
 static uint32_t cap_ticks;
@@ -60,12 +60,12 @@ void on_live_note(int note, int on, int vel)
 }
 ```
 
-- `part` is yours: whatever says which sound played the note (h1: instrument and algorithm).
+- `part` is yours: whatever says which sound played the note (JIANT: the track).
 - `pos` is where the loop was, 0 to 65534 ticks, or `-1` with no loop playing.
 - Feed it where notes enter the synth (keys and MIDI in), not the loop's own playback.
 
 Empty the ring when the firmware starts or loads a saved state: `cap_clear(&cap);`. Notes kept from before a load can
-point at sounds that are no longer set up (in h1 this crashed; the fuzzer found it).
+point at sounds that are no longer set up (in an earlier port this crashed; a fuzzer found it).
 
 ### 4. Take
 
@@ -136,8 +136,8 @@ int capture_layer(uint32_t loop_len, int loop_pos)
 
 ### 5. Mind the threads
 
-The ring is not locked. Call `cap_put` and `cap_take` from the same thread (h1: the audio thread, with the take
-posted to it as an event), or guard them yourself.
+The ring is not locked. Call `cap_put` and `cap_take` from the same thread (JIANT: notes are put in the audio interrupt; the take
+runs in the main loop with interrupts held), or guard them yourself.
 
 ## Limits
 
@@ -145,4 +145,4 @@ posted to it as an event), or guard them yourself.
   with a gap at the end.
 - **The ring forgets.** Past `CAP_N` events the oldest go. A note whose note-on is gone is left out whole.
 - **Room is yours to check.** Count first (step 4), write second: the module never writes into your loop.
-- **Not tested on a device.** Host tests only, here and in h1 (with ASan/UBSan and h1's fuzzer).
+- **Not tested on a device.** Host tests here and in JIANT; JIANT's build ran in fm1-emu.
