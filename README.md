@@ -17,6 +17,12 @@ Ideas and experiments for the M-VAVE FM-1 and its open-source firmwares.
 
 Code is built as standalone modules that fit any FM-1 firmware, offered upstream where it fits (#6). Work in progress: [phixofor/h1](https://github.com/phixofor/h1) (fork of h1).
 
+## Modules
+
+Open (MIT), portable C99, each with a README on how to use it in your own firmware.
+
+- **[Capture](modules/capture/)**: keep what was played without REC, take it afterwards (#1).
+
 ## Tools
 
 - **[fm1-emu](https://joakimeriksson.github.io/fm1-emu/?fw=sloop&mhz=100)** ([source](https://github.com/joakimeriksson/fm1-emu)): browser emulator of the AC791N chip. Runs real `.fwsc` packages unchanged. Use it to test firmware before flashing. No USB in the browser; starts at 100 MHz vs 240 MHz on hardware.
