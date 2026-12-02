@@ -116,7 +116,7 @@ void markov_feed(Markov *m, uint32_t t, uint32_t beat, int note, int vel)
     uint8_t n = (uint8_t)(note & 127);
     uint8_t pc = (uint8_t)(n % 12u);
     uint8_t v = (uint8_t)(vel < 1 ? 1 : vel > 127 ? 127 : vel);
-    if (!beat)
+    if (!beat || beat > UINT32_MAX / 4u)
         return;
     if (n < m->min_note)
         m->min_note = n;
@@ -144,7 +144,7 @@ int markov_reply(Markov *m, int seed_note, uint32_t beat, int count,
     uint8_t lo = m->min_note <= m->max_note ? m->min_note : 36;
     uint8_t hi = m->min_note <= m->max_note ? m->max_note : 84;
     int emitted = 0;
-    if (!beat || count <= 0)
+    if (!beat || beat > UINT32_MAX / 4u || count <= 0)
         return 0;
     for (i = 0; i < count; i++) {
         int next_pc = sample_row(m->pc[cur_pc], MARKOV_PCS, &m->rng);

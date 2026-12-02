@@ -32,6 +32,8 @@ size_t tlink_encode(uint16_t bpm, uint16_t tpqn, const TLinkEv *ev, size_t n,
 
 /* Decode a Base64URL string 'in' of length 'in_len' and emit each event via callback.
  * Writes header fields to *bpm and *tpqn if non-NULL.
- * Returns number of decoded events (>= 0), or -1 on malformed/truncated/unsupported input. */
+ * Returns number of decoded events (>= 0), or -1 on malformed/truncated/unsupported input.
+ * Note: on failure, *bpm and *tpqn may already have been written and earlier emit callbacks are not undone;
+ * call with NULL outputs and NULL emit first to validate the whole token before applying it. */
 int tlink_decode(const char *in, size_t in_len, uint16_t *bpm, uint16_t *tpqn,
                  void (*emit)(const TLinkEv *e, void *ctx), void *ctx);

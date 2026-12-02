@@ -61,11 +61,15 @@ int main(void)
     /* NULL emit still counts */
     CHECK(markov_reply(&m, 60, 96, 5, 0, 0) == 5, "NULL emit counts generated notes");
 
-    /* Saturation aging: feed 300 transitions without overflow */
+    /* Saturation aging: feed 520 alternating notes so both pitch rows and IOI saturate and halve */
     markov_init(&m, 7);
-    for (i = 0; i < 300; i++)
+    for (i = 0; i < 520; i++)
         markov_feed(&m, (uint32_t)(i * 24), 96, (i & 1) ? 62 : 60, 80);
-    CHECK(m.pc[0][2] > 0 && m.pc[2][0] > 0, "saturation aging preserves transitions");
+    CHECK(m.pc[0][2] == 132 && m.pc[2][0] == 131 && m.ioi[0][0] == 134,
+          "saturation aging halves pitch-class and IOI rows without wraparound");
+
+    /* Unsupported beat (> UINT32_MAX / 4) is rejected without emitting */
+    CHECK(markov_reply(&m, 60, UINT32_MAX, 4, record, &r) == 0, "overflowing beat rejected");
 
     /* Phrase break prevents spurious transition */
     markov_init(&m, 9);

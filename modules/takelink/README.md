@@ -18,5 +18,6 @@ size_t len = tlink_encode(120, 96, events, n_events, token, sizeof token);
 /* https://.../?t=<token> */
 
 uint16_t bpm, tpqn;
-int n = tlink_decode(token, len, &bpm, &tpqn, my_emit, ctx);
+if (tlink_decode(token, len, 0, 0, 0, 0) >= 0)   /* optional whole-token validation pass */
+    tlink_decode(token, len, &bpm, &tpqn, my_emit, ctx);
 ```

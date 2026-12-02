@@ -26,12 +26,12 @@ void markov_init(Markov *m, uint32_t seed);
 /* Start a new phrase without forgetting what was learned (breaks the transition from the previous note). */
 void markov_break(Markov *m);
 
-/* Feed a live or captured note-on. 'beat' is ticks per quarter note (must be > 0).
+/* Feed a live or captured note-on. 'beat' is ticks per quarter note (1..UINT32_MAX/4).
  * Gaps >= 4 * beat automatically break the transition so silences don't pollute rhythm. */
 void markov_feed(Markov *m, uint32_t t, uint32_t beat, int note, int vel);
 
-/* Generate 'count' response notes starting from 'seed_note' (0..127) and 'beat' ticks/quarter.
+/* Generate 'count' response notes starting from 'seed_note' (0..127) and 'beat' ticks/quarter (1..UINT32_MAX/4).
  * Calls emit(dt_ticks, note, vel, ctx) for each generated note. Returns number of notes emitted
- * (0 if the model has not learned any transitions yet). */
+ * (0 if the model has not learned any transitions yet or arguments are out of range). */
 int markov_reply(Markov *m, int seed_note, uint32_t beat, int count,
                  void (*emit)(uint32_t dt, uint8_t note, uint8_t vel, void *ctx), void *ctx);
