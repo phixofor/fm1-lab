@@ -23,6 +23,10 @@ Open (MIT), portable C99, each with a README on how to use it in your own firmwa
 
 - **[Capture](modules/capture/)**: keep what was played without REC, take it afterwards (#1).
 
+## Dock
+
+A 3D-printed sofa dock for the FM-1 + TrimUI Brick, with device models: [dock/](dock/) (#30).
+
 ## Tools
 
 - **[fm1-emu](https://joakimeriksson.github.io/fm1-emu/?fw=sloop&mhz=100)** ([source](https://github.com/joakimeriksson/fm1-emu)): browser emulator of the AC791N chip. Runs real `.fwsc` packages unchanged. Use it to test firmware before flashing. No USB in the browser; starts at 100 MHz vs 240 MHz on hardware.
