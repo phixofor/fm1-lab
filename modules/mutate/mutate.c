@@ -71,7 +71,9 @@ static int try_octave(Mutate *m, MutStep *steps, uint8_t len, uint8_t lo, uint8_
         if (!steps[i].active)
             continue;
         n = (int)(steps[i].note & 127u);
-        if (n + 12 <= (int)hi || n - 12 >= (int)lo)
+        up = (n + 12 >= (int)lo && n + 12 <= (int)hi);
+        dn = (n - 12 >= (int)lo && n - 12 <= (int)hi);
+        if (up || dn)
             cand[nc++] = i;
     }
     if (!nc)
@@ -79,8 +81,8 @@ static int try_octave(Mutate *m, MutStep *steps, uint8_t len, uint8_t lo, uint8_
     r = xorshift32(m);
     idx = cand[r % nc];
     n = (int)(steps[idx].note & 127u);
-    up = (n + 12 <= (int)hi);
-    dn = (n - 12 >= (int)lo);
+    up = (n + 12 >= (int)lo && n + 12 <= (int)hi);
+    dn = (n - 12 >= (int)lo && n - 12 <= (int)hi);
     if (up && dn)
         steps[idx].note = (uint8_t)((r & 0x100u) ? (n + 12) : (n - 12));
     else if (up)

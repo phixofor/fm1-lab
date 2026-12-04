@@ -63,6 +63,9 @@ int main(void)
     CHECK(n == 1u && (s[0].note == 48u || s[0].note == 72u), "octave shifts by +/-12 within lo..hi");
     n = mutate_apply(&m, s, 16, 1, MUT_OCTAVE | MUT_DRUM, 36, 84);
     CHECK(n == 0u, "MUT_DRUM suppresses MUT_OCTAVE");
+    s[0] = (MutStep){1, 0, 100, 0};
+    CHECK(mutate_apply(&m, s, 16, 1, MUT_OCTAVE, 36, 84) == 0u && s[0].note == 0u,
+          "octave rejects out-of-range destination");
 
     /* 5. Drop never empties a 1-note loop and prefers last quarter */
     memset(s, 0, sizeof s);
