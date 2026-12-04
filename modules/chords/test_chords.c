@@ -33,10 +33,11 @@ int main(void)
     CHECK(out.delay[0] == 0u && out.delay[1] == 12u && out.delay[2] == 24u,
           "strum delays scale linearly");
 
-    /* Voice leading: V chord (G major: G, B, D) should invert close to C4..G4 (59, 62, 67) */
-    n = chords_build(&c, 4, 4, 36, 84, 0u, &out);
+    /* Voice leading: V chord (G major: G, B, D) should invert close to C4..G4 (59, 62, 67)
+     * even when hi=72 would clamp unclamped D5(74) */
+    n = chords_build(&c, 4, 4, 48, 72, 0u, &out);
     CHECK(n == 3u && out.note[0] == 59u && out.note[1] == 62u && out.note[2] == 67u,
-          "G major voice-leads smoothly to 59, 62, 67");
+          "G major voice-leads smoothly to 59, 62, 67 without clamping corruption");
 
     /* Reset voice leading + Dorian 7th (D Dorian i7 = D4, F4, A4, C5 -> 62, 65, 69, 72) */
     chords_init(&c, 2, CHORD_DOR, CHORD_SEVENTH);

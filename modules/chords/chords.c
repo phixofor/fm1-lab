@@ -79,6 +79,7 @@ uint8_t chords_build(Chords *c, uint8_t degree, uint8_t base_oct, uint8_t lo, ui
     static const uint8_t OFF_SEVENTH[4] = {0u, 2u, 4u, 6u};
     static const uint8_t OFF_SUS2[3]    = {0u, 1u, 4u};
     const uint8_t *sc;
+    int unclamped[CHORD_MAX_NOTES];
     uint8_t raw[CHORD_MAX_NOTES], n = 0u, i;
     int base, center;
 
@@ -90,9 +91,9 @@ uint8_t chords_build(Chords *c, uint8_t degree, uint8_t base_oct, uint8_t lo, ui
 
     if (c->style == (uint8_t)CHORD_POWER) {
         int r = base + (int)sc[degree];
-        raw[0] = clamp_note(r, lo, hi);
-        raw[1] = clamp_note(r + 7, lo, hi);
-        raw[2] = clamp_note(r + 12, lo, hi);
+        unclamped[0] = r;
+        unclamped[1] = r + 7;
+        unclamped[2] = r + 12;
         n = 3u;
     } else {
         const uint8_t *offs = OFF_TRIAD;
@@ -107,19 +108,22 @@ uint8_t chords_build(Chords *c, uint8_t degree, uint8_t base_oct, uint8_t lo, ui
         for (i = 0u; i < n; i++) {
             uint8_t idx = (uint8_t)(degree + offs[i]);
             int oct_bump = (idx >= 7u) ? 12 : 0;
-            int note = base + (int)sc[idx % 7u] + oct_bump;
-            raw[i] = clamp_note(note, lo, hi);
+            unclamped[i] = base + (int)sc[idx % 7u] + oct_bump;
         }
     }
 
-    /* Voice leading: pull each pitch class near previous chord's center (skip for POWER chords) */
+    for (i = 0u; i < n; i++)
+        raw[i] = clamp_note(unclamped[i], lo, hi);
+
+    /* Voice leading: derive pitch class from unclamped note so clamping never corrupts harmony */
     if (c->has_prev && c->prev_n > 0u && c->style != (uint8_t)CHORD_POWER) {
         int sum = 0;
         for (i = 0u; i < c->prev_n; i++)
             sum += (int)c->prev[i];
         center = sum / (int)c->prev_n;
         for (i = 0u; i < n; i++) {
-            int vl = nearest_pc((uint8_t)(raw[i] % 12u), center, lo, hi);
+            uint8_t pc = (uint8_t)(((unclamped[i] % 12) + 12) % 12);
+            int vl = nearest_pc(pc, center, lo, hi);
             if (vl >= 0)
                 raw[i] = (uint8_t)vl;
         }

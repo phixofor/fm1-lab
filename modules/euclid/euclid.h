@@ -22,5 +22,6 @@ uint64_t euclid_mask(uint8_t steps, uint8_t pulses, uint8_t rot);
 /* Configure a Euclid state and precompute its bitmask. Returns 1 on success, 0 on invalid args. */
 int euclid_set(Euclid *e, uint8_t steps, uint8_t pulses, uint8_t rot);
 
-/* Returns 1 if 'step' (wrapped mod e->steps) is a hit, 0 otherwise. Safe if e == NULL or uninitialized. */
+/* Returns 1 if 'step' (wrapped mod e->steps) is a hit, 0 otherwise.
+ * Safe if e == NULL or zero-initialized; callers must zero-initialize e or call euclid_set() first. */
 int euclid_hit(const Euclid *e, uint32_t step);

@@ -39,7 +39,8 @@ typedef struct Chords {
     uint8_t rsv[3];
 } Chords;
 
-/* Initialize with key root (0..11), scale, and style. Invalid values clamp to 0. Safe if c == NULL. */
+/* Initialize with key root (wraps mod 12), scale, and style (invalid scale/style fall back to 0).
+ * Safe if c == NULL. */
 void chords_init(Chords *c, uint8_t root_pc, uint8_t scale, uint8_t style);
 
 /* Reset voice-leading memory (next chord starts fresh in base_oct). Safe if c == NULL. */
