@@ -64,6 +64,14 @@ int main(void)
           "undo restores prev_mask and cancels queue");
     CHECK(!scenes_undo(&s, &out), "undo is strictly 1-step");
 
+    /* 6b. Undo after overwriting prev_active slot restores prev_mask but clears active */
+    CHECK(scenes_trigger(&s, 0, 0, NULL) && s.active == 0u, "activate slot 0");
+    CHECK(scenes_trigger(&s, 2, 0, NULL) && s.active == 2u, "switch to slot 2");
+    CHECK(scenes_save(&s, 0, 0x04u), "overwrite slot 0 before undo");
+    CHECK(scenes_undo(&s, &out) && out == 0x3Eu && s.active == SCENES_NONE,
+          "undo restores historical mask and clears stale active");
+    CHECK(scenes_save(&s, 0, 0x3Eu), "restore slot 0");
+
     /* 7. Clearing active / queued slots */
     CHECK(scenes_trigger(&s, 0, 0, NULL) && s.active == 0u, "activate slot 0");
     CHECK(scenes_trigger(&s, 2, 1, NULL) && s.queued == 2u, "queue slot 2");

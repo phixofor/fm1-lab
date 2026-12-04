@@ -9,6 +9,7 @@ Perform song arrangements with one button per section (Ableton Note / Move style
 ## Usage
 
 ```c
+#include <stddef.h>
 #include "scenes.h"
 
 Scenes sc;

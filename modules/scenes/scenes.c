@@ -111,7 +111,8 @@ int scenes_undo(Scenes *s, uint8_t *out_mask)
     if (!s || !s->has_prev)
         return 0;
     s->cur_mask = s->prev_mask;
-    s->active = (s->prev_active < (uint8_t)SCENES_N && scenes_is_used(s, s->prev_active))
+    s->active = (s->prev_active < (uint8_t)SCENES_N && scenes_is_used(s, s->prev_active) &&
+                 s->mask[s->prev_active] == s->prev_mask)
                     ? s->prev_active
                     : (uint8_t)SCENES_NONE;
     s->queued = (uint8_t)SCENES_NONE;
