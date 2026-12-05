@@ -1,8 +1,30 @@
 # fm1-lab
 
-Ideas and experiments for the M-VAVE FM-1 and its open-source firmwares.
+Standalone, firmware-agnostic C99 modules and ideas for the **M-VAVE FM-1** and its open-source firmwares (JIANT, Sloop, etc.).
 
-**The idea box is the [issues](https://github.com/phixofor/fm1-lab/issues).** One idea per issue.
+All code here is **MIT-licensed** — free to adopt, fork, or cherry-pick into any FM-1 firmware.
+
+## Modules
+
+Pure C99, no `libc`, no `malloc`, zero heap, strict sanitizer-verified host unit tests (`-std=c99 -Wall -Wextra -Wpedantic -Wconversion -Werror -fsanitize=address,undefined`).
+
+| Module | RAM | What it does | Status |
+| :--- | ---: | :--- | :--- |
+| **[capture](modules/capture/)** | 2.25 KB | Retrospective MIDI capture ring — keep what you played without REC, take it afterwards | Reference integration host-tested in [phixofor/jiant#1](https://github.com/phixofor/jiant/pull/1) |
+| **[markov](modules/markov/)** | 224 B | 1st-order pitch-class + quantized IOI Markov model for call-and-response replies | Reference integration host-tested in [phixofor/jiant#1](https://github.com/phixofor/jiant/pull/1) |
+| **[takelink](modules/takelink/)** | 0 B | Compact Base64URL take serializer/deserializer (delta-time varint + running part) | Reference integration host-tested in [phixofor/jiant#1](https://github.com/phixofor/jiant/pull/1) |
+| **[scenes](modules/scenes/)** | 16 B | Mute-Scenes (8 slots) with quantized bar-boundary launch and 1-step undo | Standalone module + host tests |
+| **[mutate](modules/mutate/)** | 8 B | One-button musical loop variations (ghost hits, octave shifts, late-bar drops, velocity nudges) | Standalone module + host tests |
+| **[chords](modules/chords/)** | 12 B | One-finger diatonic chords (`TRIAD`, `SEVENTH`, `SUS2`, `POWER`) with voice leading & strum | Standalone module + host tests |
+| **[euclid](modules/euclid/)** | 16 B | 1..64 step Euclidean rhythm generator with pulses, rotation, and O(1) hit lookup | Standalone module + host tests |
+| **[morph](modules/morph/)** | 64 B | Octatrack-style Scene A ↔ Scene B parameter crossfader (12 slots, rounded `int32_t` lerp) | Standalone module + host tests |
+| **[follow](modules/follow/)** | 12 B | Auto-Follow Bass / Harmony Link (`FOLLOW_ROOT`, `FOLLOW_FIFTH`, `FOLLOW_CHORD`) | Standalone module + host tests |
+
+> **Note on testing:** All 9 modules pass strict host unit tests with ASan + UBSan. The first 3 (`capture`, `markov`, `takelink`) have also been integrated and verified against JIANT's host test suite in [phixofor/jiant#1](https://github.com/phixofor/jiant/pull/1), but have **not** been flashed or tested on physical FM-1 hardware.
+
+## Idea Box
+
+Additional unbuilt ideas live in the **[issues](https://github.com/phixofor/fm1-lab/issues)** (one idea per issue).
 
 | Label | Meaning |
 |---|---|
@@ -10,18 +32,6 @@ Ideas and experiments for the M-VAVE FM-1 and its open-source firmwares.
 | `research` | Something to find out |
 | `hardware` | Needs physical mods or parts |
 | `parked` | Good idea, not now |
-| `h1` | Before the FM-1 arrives (no hardware) |
-| `h2` | First week with the FM-1 |
-| `h3` | Later, depends on earlier work |
-| `type-1` | Hard to reverse: slow down, back up, ask Philip |
-
-Code is built as standalone modules that fit any FM-1 firmware, offered upstream where it fits (#6). Work in progress: [phixofor/jiant](https://github.com/phixofor/jiant) (fork of JIANT, branch `capture`).
-
-## Modules
-
-Open (MIT), portable C99, each with a README on how to use it in your own firmware.
-
-- **[Capture](modules/capture/)**: keep what was played without REC, take it afterwards (#1).
 
 ## Tools
 
